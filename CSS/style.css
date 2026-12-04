@@ -1,0 +1,477 @@
+/* GLOBAL STYLES */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #F0FDF4;
+    color: #374151;
+}
+
+/* HEADER SECTION */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background-color: #FFFFFF;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.logo {
+    font-size: 28px;
+    color: #166534;
+    font-weight: bold;
+}
+
+.navbar {
+    display: flex;
+    gap: 30px;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: #374151;
+    font-size: 15px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.navbar a:hover {
+    color: #0F766E;
+}
+
+.report-btn {
+    text-decoration: none;
+    background-color: #059669;
+    color: #FFFFFF;
+    padding: 12px 22px;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.report-btn:hover {
+    background-color: #047857;
+}
+
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    padding: 70px 8%;
+    background: linear-gradient(120deg, #ECFDF5, #D1FAE5);
+}
+
+.hero-content {
+    max-width: 700px;
+}
+
+.hero-content h1 {
+    font-size: 44px;
+    color: #14532D;
+    line-height: 1.3;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    font-size: 17px;
+    color: #374151;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.hero-btn {
+    display: inline-block;
+    text-decoration: none;
+    background-color: #059669;
+    color: #FFFFFF;
+    padding: 14px 28px;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.hero-btn:hover {
+    background-color: #047857;
+    transform: translateY(-3px);
+}
+
+
+/* ABOUT SECTION */
+
+.about {
+    padding: 80px 8%;
+    background-color: #FFFFFF;
+    text-align: center;
+}
+
+.about-content {
+    max-width: 850px;
+    margin: auto;
+}
+
+.about-content h2 {
+    font-size: 34px;
+    color: #14532D;
+    margin-bottom: 20px;
+}
+
+.about-content p {
+    font-size: 16px;
+    color: #4B5563;
+    line-height: 1.8;
+    margin-bottom: 12px;
+}
+
+
+/* REPORT ISSUE SECTION */
+
+.report {
+    padding: 80px 8%;
+    background-color: #F0FDF4;
+    text-align: center;
+}
+
+.report h2 {
+    font-size: 34px;
+    color: #14532D;
+    margin-bottom: 12px;
+}
+
+.report > p {
+    color: #4B5563;
+    margin-bottom: 35px;
+}
+
+#issue-form {
+    max-width: 650px;
+    margin: auto;
+    padding: 35px;
+    background-color: #FFFFFF;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    text-align: left;
+}
+
+#issue-form label {
+    display: block;
+    margin-bottom: 8px;
+    color: #14532D;
+    font-weight: bold;
+}
+
+#issue-form input,
+#issue-form select,
+#issue-form textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #D1D5DB;
+    border-radius: 6px;
+    font-size: 15px;
+    font-family: Arial, sans-serif;
+}
+
+#issue-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+#issue-form input:focus,
+#issue-form select:focus,
+#issue-form textarea:focus {
+    outline: none;
+    border-color: #059669;
+}
+
+#issue-form button {
+    width: 100%;
+    padding: 14px;
+    background-color: #059669;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#issue-form button:hover {
+    background-color: #047857;
+}
+
+
+
+/* REPORTED ISSUES SECTION */
+
+.issues {
+    padding: 80px 8%;
+    background-color: #FFFFFF;
+    text-align: center;
+}
+
+.issues h2 {
+    font-size: 34px;
+    color: #14532D;
+    margin-bottom: 12px;
+}
+
+.issues > p {
+    color: #4B5563;
+    margin-bottom: 35px;
+}
+
+#issues-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.issue-card {
+    padding: 25px;
+    background-color: #F0FDF4;
+    border: 1px solid #D1FAE5;
+    border-radius: 12px;
+    text-align: left;
+    transition: 0.3s;
+}
+
+.issue-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
+}
+
+.issue-card h3 {
+    color: #14532D;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.issue-card p {
+    color: #4B5563;
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+.status {
+    display: inline-block;
+    padding: 6px 14px;
+    background-color: #FEF3C7;
+    color: #92400E;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* ISSUE STATUS COLORS */
+
+/* Pending Status */
+.status.pending {
+    background-color: #FEF3C7;
+    color: #92400E;
+}
+
+/* In Progress Status */
+.status.in-progress {
+    background-color: #DBEAFE;
+    color: #1E40AF;
+}
+
+/* Resolved Status */
+.status.resolved {
+    background-color: #DCFCE7;
+    color: #166534;
+}
+
+
+
+/*Issue Filter*/
+
+.filter-container {
+    margin: 25px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+}
+
+.filter-container label {
+    font-weight: bold;
+    color: #14532D;
+}
+
+#status-filter {
+    padding: 10px 15px;
+    border: 1px solid #0F766E;
+    border-radius: 6px;
+    background-color: white;
+    color: #14532D;
+    font-size: 15px;
+    cursor: pointer;
+    outline: none;
+}
+
+#status-filter:focus {
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
+}
+
+/* CONTACT SECTION */
+
+.contact {
+    padding: 70px 8%;
+    background-color: #ECFDF5;
+    text-align: center;
+}
+
+.contact h2 {
+    font-size: 34px;
+    color: #14532D;
+    margin-bottom: 15px;
+}
+
+.contact > p {
+    color: #4B5563;
+    margin-bottom: 25px;
+    line-height: 1.7;
+}
+
+.contact-info p {
+    margin-bottom: 12px;
+    color: #374151;
+    font-size: 16px;
+}
+
+/* FOOTER SECTION */
+
+.footer {
+    padding: 25px 8%;
+    background-color: #14532D;
+    color: #FFFFFF;
+    text-align: center;
+}
+
+.footer p {
+    margin: 8px 0;
+    font-size: 14px;
+}
+
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+
+    .header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .navbar {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero {
+        padding: 60px 6%;
+    }
+
+    .hero-content h1 {
+        font-size: 32px;
+    }
+
+    .about,
+    .report,
+    .issues,
+    .contact {
+        padding: 50px 6%;
+    }
+
+    #issues-list {
+        grid-template-columns: 1fr;
+    }
+
+    #issue-form {
+        padding: 25px;
+    }
+
+    .about-content h2,
+    .report h2,
+    .issues h2,
+    .contact h2 {
+        font-size: 28px;
+    }
+
+    .update-status-btn,
+    .delete-btn {
+        padding: 10px 14px;
+        font-size: 13px;
+    }
+
+}
+
+
+/* ISSUE CARD BUTTONS */
+
+/* Update Status Button */
+
+.update-status-btn {
+    background-color: #059669;
+    color: #FFFFFF;
+    padding: 11px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-right: 10px;
+    transition: 0.3s;
+}
+
+.update-status-btn:hover {
+    background-color: #047857;
+    transform: translateY(-2px);
+}
+
+
+/* Delete Button */
+
+.delete-btn {
+    background-color: #DC2626;
+    color: #FFFFFF;
+    padding: 11px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.delete-btn:hover {
+    background-color: #B91C1C;
+    transform: translateY(-2px);
+}
+
+
+/* Button Focus Effects */
+
+.update-status-btn:focus-visible,
+.delete-btn:focus-visible {
+    outline: 3px solid #86EFAC;
+    outline-offset: 3px;
+}
