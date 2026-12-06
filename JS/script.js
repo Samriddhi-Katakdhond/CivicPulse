@@ -10,15 +10,15 @@ let issueCategory = document.getElementById("issue-category");
 let issueDescription = document.getElementById("issue-description");
 let issueLocation = document.getElementById("issue-location");
 
-console.log(issueForm);
-console.log(issueTitle);
-console.log(issueCategory);
-console.log(issueDescription);
-console.log(issueLocation);
+
 
 
 //Select Form Message
 let formMessage = document.getElementById("form-message");
+
+// Select Issues Message
+
+let issuesMessage = document.getElementById("issues-message");
 
 
 //Select Reported Issue Container
@@ -43,7 +43,21 @@ try {
     let savedIssues = JSON.parse(localStorage.getItem("issues"));
 
     if (Array.isArray(savedIssues)) {
-        issues = savedIssues;
+
+        issues = savedIssues.filter(function(issue) {
+
+            return (
+                issue !== null &&
+                typeof issue === "object" &&
+                typeof issue.title === "string" &&
+                typeof issue.category === "string" &&
+                typeof issue.description === "string" &&
+                typeof issue.location === "string" &&
+                ["Pending", "In Progress", "Resolved"].includes(issue.status)
+            );
+
+        });
+
     }
 
 }
@@ -54,7 +68,6 @@ catch (error) {
     issues = [];
 
 }
-
 
 // Function to Save Issues in Local Storage
 
@@ -70,79 +83,6 @@ function saveIssues() {
     }
 
 }
-
-
-/*//Function to Display Issues
-
-function displayIssues() {
-    
-    issueList.innerHTML = "";
-
-
-    issues.forEach(function(issue, index) {
-
-        let issueCard = document.createElement("div");
-        issueCard.classList.add("issue-card");
-
-
-        issueCard.innerHTML = `
-            <h3>${issue.title}</h3>
-            <p>Category: ${issue.category}</p>
-            <p>${issue.description}</p>
-            <p>Location: ${issue.location}</p>
-            <p>Status: <span class="status">${issue.status}</span></p>
-            <button type="button" class="update-status-btn">Update Status</button>
-            <button type="button" class="delete-btn">Delete</button>
-        `;
-
-
-        //Update Issue Status
-        let updateStatusButton = issueCard.querySelector(".update-status-btn");
-
-        updateStatusButton.addEventListener("click", function() {
-
-            if (issue.status === "Pending") {
-                issue.status = "In Progress";
-            }
-            else if (issue.status === "In Progress") {
-                issue.status = "Resolved";
-            }
-            else {
-                issue.status = "Pending";
-            }
-
-            localStorage.setItem("issues", JSON.stringify(issues));
-
-            displayIssues();
-
-        });
-
-        //Pending → In Progress → Resolved → Pending
-        
-
-        //Delete Issue
-
-        let deleteButton = issueCard.querySelector(".delete-btn");
-
-        deleteButton.addEventListener("click", function() {
-
-            console.log("Delete button clicked!");
-
-            issues.splice(index, 1);
-
-            console.log("Updated issues:", issues);
-
-            localStorage.setItem("issues", JSON.stringify(issues));
-
-            displayIssues();
-
-        });
-        
-        issueList.appendChild(issueCard);
-
-    });
-
-}*/
 
 
 //Function to Display Issues
@@ -231,11 +171,17 @@ function displayIssues() {
 
             // Save Updated Status
             if (saveIssues()) {
+
+                issuesMessage.textContent = "";
                 displayIssues();
+
             }
             else {
+
                 issue.status = previousStatus;
-                console.error("Status could not be saved.");
+
+                issuesMessage.textContent = "Status could not be saved. Please try again.";
+
             }
 
         });
@@ -249,13 +195,18 @@ function displayIssues() {
 
             // Save Updated Issues
             if (saveIssues()) {
+
+                issuesMessage.textContent = "";
                 displayIssues();
+
             }
             else {
+
                 // Restore Deleted Issue
                 issues.splice(index, 0, removedIssue);
 
-                console.error("This issue could not be deleted.");
+                issuesMessage.textContent = "This issue could not be deleted. Please try again.";
+
             }
 
 
@@ -351,6 +302,8 @@ issueForm.addEventListener("submit", function(event) {
 
     // Save Issues
     if (saveIssues()) {
+
+        statusFilter.value = "All";
 
         displayIssues();
         issueForm.reset();
