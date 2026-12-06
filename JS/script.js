@@ -29,6 +29,11 @@ let issueList = document.getElementById("issues-list");
 //Select Status Filter
 
 let statusFilter = document.getElementById("status-filter");
+
+
+//Select Issue Search
+
+let issueSearch = document.getElementById("issue-search");
 //Get saved Issues from Local Storage
 
 //let issues = JSON.parse(localStorage.getItem("issues")) || [];
@@ -90,15 +95,31 @@ function displayIssues() {
 
     issueList.innerHTML = "";
 
+    let visibleIssues = 0;
+    let selectedStatus = statusFilter.value;
+    let searchText = issueSearch.value.trim().toLowerCase();
+
     issues.forEach(function(issue, index) {
 
         //Filter Issues by Status
 
-        let selectedStatus = statusFilter.value;
-
         if(selectedStatus !== "All" && issue.status !== selectedStatus) {
             return;
         }
+
+
+        //Filter Issues by Search
+
+
+        let titleMatch = issue.title.toLowerCase().includes(searchText);
+        let categoryMatch = issue.category.toLowerCase().includes(searchText);
+        let locationMatch = issue.location.toLowerCase().includes(searchText);
+
+        if (searchText !== "" && !titleMatch && !categoryMatch && !locationMatch) {
+            return;
+        }
+
+        visibleIssues++;
 
         let issueCard = document.createElement("div");
         issueCard.classList.add("issue-card");
@@ -229,6 +250,18 @@ function displayIssues() {
     });
 
 
+    if (visibleIssues === 0) {
+
+        issuesMessage.textContent = "No matching issues found.";
+
+    }
+    else {
+
+        issuesMessage.textContent = "";
+
+    }
+
+
 }
 
 
@@ -237,6 +270,13 @@ function displayIssues() {
     statusFilter.addEventListener("change", function() {
         displayIssues();
     });
+
+
+//Handle Issue Search
+
+issueSearch.addEventListener("input", function() {
+    displayIssues();
+});
 
 
     
@@ -304,6 +344,7 @@ issueForm.addEventListener("submit", function(event) {
     if (saveIssues()) {
 
         statusFilter.value = "All";
+        issueSearch.value = "";
 
         displayIssues();
         issueForm.reset();
